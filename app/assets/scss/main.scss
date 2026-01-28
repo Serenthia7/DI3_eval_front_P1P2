@@ -1,0 +1,318 @@
+﻿// ============================================
+// VARIABLES
+// ============================================
+$primary: #4f46e5;
+$primary-hover: #4338ca;
+$success: #10b981;
+$danger: #ef4444;
+$warning: #f59e0b;
+
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-500: #6b7280;
+$gray-700: #374151;
+$gray-900: #111827;
+
+$spacing: 1rem;
+
+// ============================================
+// RESET & BASE
+// ============================================
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: $gray-900;
+  background: $gray-50;
+}
+
+h1, h2, h3 {
+  margin-bottom: $spacing;
+  font-weight: 600;
+}
+
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+a {
+  color: $primary;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+}
+
+// ============================================
+// LAYOUT
+// ============================================
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 $spacing * 1.5;
+}
+
+.page-header {
+  margin-bottom: $spacing * 2;
+
+  h1 {
+    color: $gray-900;
+  }
+
+  p {
+    color: $gray-500;
+    margin-top: $spacing * 0.5;
+  }
+}
+
+// ============================================
+// BUTTONS
+// ============================================
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing * 0.5;
+  padding: $spacing * 0.5 $spacing * 1.5;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: $primary;
+    color: white;
+    &:hover:not(:disabled) { background: $primary-hover; }
+  }
+
+  &--danger {
+    background: $danger;
+    color: white;
+    &:hover:not(:disabled) { background: darken($danger, 5%); }
+  }
+
+  &--secondary {
+    background: $gray-200;
+    color: $gray-900;
+    &:hover:not(:disabled) { background: $gray-300; }
+  }
+
+  &--sm {
+    padding: $spacing * 0.25 $spacing;
+    font-size: 0.75rem;
+  }
+}
+
+// ============================================
+// FORMS
+// ============================================
+.form-group {
+  margin-bottom: $spacing * 1.5;
+
+  label {
+    display: block;
+    margin-bottom: $spacing * 0.5;
+    font-weight: 500;
+    font-size: 0.875rem;
+    color: $gray-700;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: $spacing * 0.5 $spacing;
+    font-size: 1rem;
+    border: 1px solid $gray-300;
+    border-radius: 0.5rem;
+    transition: border-color 0.2s;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+    }
+
+    &:disabled {
+      background: $gray-100;
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .error {
+    color: $danger;
+    font-size: 0.875rem;
+    margin-top: $spacing * 0.25;
+  }
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: $spacing * 0.5;
+
+  input[type="checkbox"] {
+    width: auto;
+  }
+
+  label {
+    margin: 0;
+    cursor: pointer;
+  }
+}
+
+// ============================================
+// CARDS
+// ============================================
+.card {
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid $gray-200;
+  padding: $spacing * 1.5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+// ============================================
+// TABLES
+// ============================================
+.table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border-radius: 0.75rem;
+  border: 1px solid $gray-200;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.table {
+  width: 100%;
+
+  thead {
+    background: $gray-50;
+
+    th {
+      padding: $spacing;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: $gray-700;
+      border-bottom: 1px solid $gray-200;
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid $gray-200;
+      transition: background 0.15s;
+
+      &:hover {
+        background: $gray-50;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    td {
+      padding: $spacing;
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.table-actions {
+  display: flex;
+  gap: $spacing * 0.5;
+}
+
+// ============================================
+// BADGES
+// ============================================
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: $spacing * 0.25 $spacing * 0.5;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.25rem;
+
+  &--success {
+    background: lighten($success, 45%);
+    color: darken($success, 10%);
+  }
+
+  &--danger {
+    background: lighten($danger, 40%);
+    color: darken($danger, 10%);
+  }
+
+  &--warning {
+    background: lighten($warning, 40%);
+    color: darken($warning, 15%);
+  }
+
+  &--gray {
+    background: $gray-200;
+    color: $gray-700;
+  }
+}
+
+// ============================================
+// UTILITIES
+// ============================================
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing * 3;
+  color: $gray-500;
+}
+
+.error-message {
+  padding: $spacing;
+  background: lighten($danger, 40%);
+  color: darken($danger, 10%);
+  border-radius: 0.5rem;
+  border-left: 4px solid $danger;
+  font-size: 0.875rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing * 3;
+  color: $gray-500;
+  font-size: 0.875rem;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing;
+  margin-bottom: $spacing * 1.5;
+}
+
+.filters {
+  display: flex;
+  gap: $spacing;
+  margin-bottom: $spacing * 1.5;
+
+  input {
+    flex: 1;
+    max-width: 300px;
+  }
+}
